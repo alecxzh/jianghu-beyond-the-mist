@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>烟雨江湖 · Jianghu Beyond the Mist</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #172929;
+      color: #fff6df;
+      font:
+        14px Georgia,
+        serif;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    header,
+    footer,
+    #tools,
+    #guide,
+    #panel {
+      position: fixed;
+    }
+    header {
+      left: 3.3vw;
+      top: 5vh;
+      pointer-events: none;
+      text-shadow: 0 2px 9px #14282285;
+    }
+    h1 {
+      font:
+        normal clamp(34px, 4vw, 68px) KaiTi,
+        STKaiti,
+        serif;
+      margin: 0;
+      letter-spacing: 0.06em;
+    }
+    i {
+      display: inline-block;
+      background: #aa3926;
+      font: 16px KaiTi;
+      padding: 2px 3px;
+      vertical-align: middle;
+      width: 24px;
+      outline: 1px solid #ffc2a9;
+      outline-offset: -3px;
+      text-align: center;
+      color: #ffe9cf;
+    }
+    small {
+      font: 10px Georgia;
+      letter-spacing: 0.27em;
+      text-transform: uppercase;
+    }
+    header small {
+      display: block;
+      margin: 7px 0 0 3px;
+    }
+    #tools {
+      right: 3vw;
+      top: 5vh;
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background: none;
+      color: inherit;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+      padding: 0;
+    }
+    button:hover,
+    button.active {
+      color: #ffd68b;
+      background: #edcb8720;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.45;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    #tools button,
+    footer,
+    #panel {
+      background: #102624da;
+      border: 1px solid #fae1af52;
+      box-shadow: 0 5px 22px #0b171a33;
+      backdrop-filter: blur(14px);
+    }
+    #tools button {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      justify-content: center;
+    }
+    #tools button:hover {
+      background: #34483e;
+    }
+    footer,
+    #panel,
+    #guide {
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    footer {
+      bottom: 5vh;
+      display: flex;
+      align-items: center;
+      padding: 7px;
+      border-radius: 7px;
+    }
+    footer button {
+      padding: 0 20px;
+      height: 46px;
+      border-radius: 4px;
+    }
+    footer button + button {
+      border-left: 1px solid #ffe5b232;
+    }
+    footer svg,
+    #panel b {
+      color: #e4c187;
+    }
+    footer button:last-child {
+      color: #243632;
+      background: #edcf97;
+      margin-left: 6px;
+    }
+    footer button:last-child:hover {
+      background: #ffdfa5;
+    }
+    footer button:last-child svg {
+      color: inherit;
+    }
+    em {
+      font: 13px Arial;
+      color: #ddc697;
+    }
+    #panel {
+      bottom: calc(5vh + 75px);
+      border-radius: 7px;
+      padding: 9px;
+      min-width: 253px;
+    }
+    #panel button {
+      padding: 12px;
+      width: 100%;
+      border-radius: 3px;
+    }
+    #panel b {
+      font: 18px KaiTi;
+      margin-right: 10px;
+    }
+    #panel small {
+      display: block;
+      padding: 11px;
+      color: #e7c185;
+    }
+    #guide {
+      bottom: 1.65vh;
+      font: 12px Arial;
+      letter-spacing: 0.045em;
+      text-shadow:
+        0 1px 4px black,
+        0 1px 8px black;
+    }
+    #veil {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(#1325234d, transparent 22%, transparent 74%, #111f204d);
+      pointer-events: none;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: #203634;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      z-index: 3;
+    }
+    #loading small {
+      margin: 20px;
+    }
+    [hidden],
+    .hidden main {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      footer button {
+        padding: 0 10px;
+        font-size: 12px;
+        gap: 4px;
+      }
+      footer svg,
+      em {
+        display: none;
+      }
+      #tools {
+        top: 15vh;
+      }
+      #guide {
+        font-size: 10px;
+      }
+      footer {
+        max-width: 99vw;
+        white-space: normal;
+      }
+    }
+  </style>
+  <body>
+    <div id="loading">
+      <h1>烟雨江湖</h1>
+      <small>Crossing the mist</small>
+    </div>
+    <main>
+      <div id="veil"></div>
+      <header>
+        <h1>烟雨江湖<i>山水</i></h1>
+        <small>Jianghu Beyond the Mist</small>
+      </header>
+      <div id="tools"></div>
+      <div id="guide"></div>
+      <div id="panel" hidden></div>
+      <footer></footer>
+    </main>
+    <script src="three.min.js"></script>
+    <script src="world.js"></script>
+  </body>
+</html>
